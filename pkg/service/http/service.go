@@ -25,7 +25,7 @@ func NewService(opts ...Option) (Service, error) {
 	noopBroker := broker.NoOp{}
 	sopts := newOptions(opts...)
 	var mServer server.Server
-	if sopts.TLSConfig.Enabled {
+	if sopts.TLSConfig.Enabled && !sopts.TLSConfig.BehindReverseProxy {
 		var cert tls.Certificate
 		var err error
 		if sopts.TLSConfig.Cert != "" {
@@ -79,7 +79,7 @@ func NewService(opts ...Option) (Service, error) {
 			mtracer.WithTraceProvider(sopts.TraceProvider),
 		)),
 	}
-	if sopts.TLSConfig.Enabled {
+	if sopts.TLSConfig.Enabled && !sopts.TLSConfig.BehindReverseProxy {
 		wopts = append(wopts, micro.Metadata(map[string]string{"use_tls": "true"}))
 	}
 
