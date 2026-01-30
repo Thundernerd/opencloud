@@ -42,6 +42,7 @@ type GRPCServiceTLS struct {
 
 type HTTPServiceTLS struct {
 	Enabled bool `yaml:"enabled" env:"OC_HTTP_TLS_ENABLED" desc:"Activates TLS for the http based services using the server certifcate and key configured via OC_HTTP_TLS_CERTIFICATE and OC_HTTP_TLS_KEY. If OC_HTTP_TLS_CERTIFICATE is not set a temporary server certificate is generated - to be used with PROXY_INSECURE_BACKEND=true." introductionVersion:"1.0.0"`
+	BehindReverseProxy bool `yaml:"behind_reverse_proxy" env:"OC_HTTP_TLS_BEHIND_REVERSE_PROXY" desc:"Indicates that the http service is running behind a reverse proxy that terminates TLS." introductionVersion:"1.0.0"`
 
 	Cert string `yaml:"cert" env:"OC_HTTP_TLS_CERTIFICATE" desc:"Path/File name of the TLS server certificate (in PEM format) for the http services." introductionVersion:"1.0.0"`
 	Key  string `yaml:"key" env:"OC_HTTP_TLS_KEY" desc:"Path/File name for the TLS certificate key (in PEM format) for the server certificate to use for the http services." introductionVersion:"1.0.0"`
